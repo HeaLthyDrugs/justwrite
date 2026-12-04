@@ -1,57 +1,104 @@
-# JustWrite
+# Justwrite
 
-Minimal, distraction-free writing app built with Next.js.
+**A calm, private space to write.** Justwrite is a local-first notes app for focused writing, quick drafts, and everyday ideas. Open it in your browser and start writing—no account required.
 
-## Run Locally
+[![Visit Justwrite](https://img.shields.io/badge/Visit-justwrite.sbs-2563eb?style=flat-square)](https://justwrite.sbs) [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+
+![Justwrite writing workspace on desktop](public/screenshots/justwrite-desktop-install.png)
+
+## Why Justwrite
+
+- **Write without signing in.** Notes are saved in your browser as you type.
+- **Keep writing offline.** The installable web app caches its shell for supported browsers after the first visit.
+- **Stay focused.** Use Focus Mode, Markdown preview, themes, adjustable typography, ambient scenes, and optional typing sounds.
+- **Move between devices.** Pair devices with *Your Book* sync; note data is encrypted in your browser before it is sent to the sync service.
+- **Share a note when you choose.** Create a link for an encrypted note. The decryption key stays in the URL fragment, which browsers do not send to the server.
+- **Take your writing with you.** Export notes as plain text, Markdown, or JSON.
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| `Alt` + `1` | Create a note |
+| `Alt` + `2` | Toggle light or dark theme |
+| `Alt` + `3` | Toggle Focus Mode |
+| `Alt` + `4` | Increase font size |
+| `Alt` + `5` | Toggle typing sounds |
+| `Alt` + `6` | Toggle notebook lines |
+| `Alt` + `7` | Toggle Ambient Mode |
+| `Alt` + `8` | Toggle Markdown preview |
+| `Ctrl/Cmd` + `B` | Bold |
+| `Ctrl/Cmd` + `I` | Italic |
+| `Ctrl/Cmd` + `K` | Insert a link |
+
+On macOS, use `Option` for `Alt` and `Cmd` for `Ctrl`.
+
+## Run locally
+
+### Requirements
+
+- Node.js 20 or later
+- npm (included with Node.js)
+
+### Start the development server
 
 ```bash
-npm install
+git clone https://github.com/HeaLthyDrugs/justwrite.git
+cd justwrite
+npm ci
 npm run dev
 ```
 
-App: `http://localhost:3000`
+Open [http://localhost:3000](http://localhost:3000). Notes and settings are stored in the browser you use.
 
-## Docker Setup
-
-```bash
-# build image
-docker build -t justwrite .
-
-# run container
-docker run --name justwrite -p 3000:3000 justwrite
-```
-
-Open `http://localhost:3000`
-
-With Docker Compose:
+### Docker
 
 ```bash
 docker compose up --build
 ```
 
-## Features (Changelog Style)
+Then open [http://localhost:3000](http://localhost:3000).
 
-### June 4, 2026 - Installable App + PWA Release
+## Build and deploy
 
-- Justwrite can now be installed as an app on supported desktop and mobile browsers.
-- Added a dedicated install action in the editor chrome for faster app installation.
-- Browser-aware install flow now supports native prompts where available and guided fallback steps on iOS and Safari.
-- Core app shell, static pages, local media, icons, and screenshots are cached for stronger offline support after the first visit.
-- Ambient video scenes now fall back to local images when offline.
-- Service worker updates now use an explicit refresh-ready flow instead of silently updating in the background.
-- PWA branding assets now use the real Justwrite logo across install surfaces and screenshots.
+Create and run a production build locally:
 
-### May 10, 2026 - Launch Build
+```bash
+npm run build
+npm start
+```
 
-- Local-first notes with autosave and offline-aware status.
-- Multi-note workflow: create, pin/unpin, delete, and updated timestamps.
-- Focus Mode for distraction-free writing.
-- Markdown shortcuts: `Ctrl/Cmd+B`, `Ctrl/Cmd+I`, `Ctrl/Cmd+K`, and `Tab` indent.
-- Export to TXT, Markdown, and JSON.
-- Settings: notebook lines, font size, word count, spell check, typing sound.
-- Ambient Mode: rain, cafe, library, night, forest, and lo-fi room loops with volume control.
-- Scene-aware visuals: Cloudflare-hosted ambient video backdrops switch the app background.
-- Theme toggle (light/dark) and font switching (sans, mono, pixel).
-- Legal pages: Privacy Policy, Terms of Service, Cookie Policy, Disclaimer.
-- Cookie/local-storage consent: essential storage always on, optional preferences by consent.
-- Ambient audio sources and license details are tracked in `ASSETS_LICENSE.md`.
+Justwrite is configured for [Cloudflare Workers](https://developers.cloudflare.com/workers/) through OpenNext. To deploy, install the project dependencies, authenticate Wrangler with your Cloudflare account, and run:
+
+```bash
+npm run deploy
+```
+
+The production sync and share APIs use the `JUSTWRITE_SYNC_KV` namespace configured in `wrangler.jsonc`. Configure that binding in your Cloudflare account before deploying. The in-memory fallback is for local development and does not persist across restarts.
+
+Other useful commands:
+
+```bash
+npm run lint       # Check the code with ESLint
+npm run preview    # Build and preview the Cloudflare Worker locally
+```
+
+## Project stack
+
+- [Next.js](https://nextjs.org/) and React
+- TypeScript
+- Tailwind CSS
+- OpenNext for Cloudflare Workers
+- Cloudflare KV for encrypted sync and shared-note payloads
+
+## Privacy and data
+
+Notes are saved locally in browser storage by default. If you enable sync or create a share link, encrypted note data is sent to the app's service so it can be retrieved on another device or through the link. Keep your sync code and share links private. See the [Privacy Policy](https://justwrite.sbs/privacy-policy), [Terms of Service](https://justwrite.sbs/terms-of-service), and [How sync and sharing work](https://justwrite.sbs/how-it-works) for details.
+
+## Contributing
+
+Bug reports, ideas, and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. For security reports, see [SECURITY.md](SECURITY.md).
+
+## License
+
+The source code in this repository is released under the [MIT License](LICENSE), except where a file or directory states otherwise. Third-party audio, video, and other media may have separate terms; see [ASSETS_LICENSE.md](ASSETS_LICENSE.md).
